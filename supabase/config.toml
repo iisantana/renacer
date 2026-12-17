@@ -1,0 +1,21 @@
+project_id = "renacer"
+
+[api]
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "renacer://"
+additional_redirect_urls = ["renacer://reset-password", "renacer://login", "http://localhost:8081/**"]
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
