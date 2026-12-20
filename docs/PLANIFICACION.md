@@ -30,7 +30,7 @@ Tres puntos del encargo cambian el diseño:
 
 ## 3. Modelo de datos
 
-Hay 38 tablas en ocho grupos. Incluye las 27 entidades pedidas.
+Hay 40 tablas en ocho grupos. Incluye las 27 entidades pedidas.
 
 | Grupo         | Tablas                                                                                                            |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -51,6 +51,7 @@ Garantías que da la propia base de datos:
 - Una foto se ve solo si su dueño la compartió, y deja de verse al terminar el vínculo.
 - Medidas y fotos exigen un consentimiento vigente.
 - Un ejercicio no acepta imagen o video sin licencia declarada.
+- Cada guía de la coach la ven solo los clientes que ella elige: todos sus clientes, los que tienen un plan con guías vigente o clientes puntuales. Al vencer el plan, las guías de pago dejan de verse.
 
 ## 4. Navegación
 

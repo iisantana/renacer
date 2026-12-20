@@ -35,3 +35,5 @@ values ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-a000-0000000
 insert into public.subscriptions (user_id, trainer_id, plan_id, status, provider, price_clp, current_period_start, current_period_end)
 select '00000000-0000-4000-a000-000000000002', '00000000-0000-4000-a000-000000000001', id, 'active', 'manual', price_clp, now(), now() + interval '1 month'
 from public.subscription_plans where code = 'premium_plus';
+
+update public.subscription_plans set includes_guides = true where code in ('premium', 'premium_plus');

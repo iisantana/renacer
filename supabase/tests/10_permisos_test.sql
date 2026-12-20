@@ -171,12 +171,56 @@ insert into public.messages (conversation_id, sender_id, kind, body) select id, 
 select t.fails('no suplanta remitente', format('insert into public.messages (conversation_id, sender_id, body) select id, %L, ''x'' from public.conversations', :'premium'), '42501');
 reset role;
 
+-- ───────── Guías de la coach
+select t.login(:'coach'); set role authenticated;
+insert into public.coach_guides (id, trainer_id, title, body, category, audience) values
+  ('30000000-0000-4000-a000-000000000001', :'coach', 'Desayunos altos en proteína', 'Ideas para empezar el día.', 'nutrition', 'paid'),
+  ('30000000-0000-4000-a000-000000000002', :'coach', 'Hidratación', 'Agua durante el día.', 'habits', 'linked'),
+  ('30000000-0000-4000-a000-000000000003', :'coach', 'Plan de Ana', 'Solo para ella.', 'nutrition', 'selected');
+select t.fails('no publica una guía vacía', 'insert into public.coach_guides (trainer_id, title, published_at) select id, ''Vacía'', now() from public.trainer_profiles where id = auth.uid()', '23514');
+select t.fails('portada fuera de su carpeta', format('update public.coach_guides set cover_path = %L where id = ''30000000-0000-4000-a000-000000000001''', :'otra' || '/x.jpg'), '23514');
+reset role;
+select t.login(:'premium'); set role authenticated;
+select t.eq('borrador de guía invisible', (select count(*) from public.coach_guides), 0::bigint);
+reset role;
+select t.login(:'coach'); set role authenticated;
+update public.coach_guides set published_at = now(), cover_path = :'coach' || '/desayunos.jpg' where id in ('30000000-0000-4000-a000-000000000001', '30000000-0000-4000-a000-000000000002');
+update public.coach_guides set published_at = now() where id = '30000000-0000-4000-a000-000000000003';
+insert into storage.objects (bucket_id, name) values ('coach-guides', :'coach' || '/desayunos.jpg');
+select t.fails('no sube a carpeta de otra coach', format('insert into storage.objects (bucket_id, name) values (''coach-guides'', %L)', :'otra' || '/x.jpg'), '42501');
+reset role;
+select t.login(:'premium'); set role authenticated;
+select t.eq('clienta Premium ve guías de pago y generales', (select string_agg(title, ',' order by title) from public.coach_guides), 'Desayunos altos en proteína,Hidratación');
+select t.eq('avisos de guías', (select count(*) from public.notifications where type = 'new_guide'), 2::bigint);
+select t.eq('ve la portada autorizada', (select count(*) from storage.objects where bucket_id = 'coach-guides'), 1::bigint);
+select t.eq('plan informa guías', (public.my_entitlements() ->> 'guides')::boolean, true);
+select t.fails('clienta no crea guías', format('insert into public.coach_guides (trainer_id, title) values (%L, ''x'')', :'coach'), '42501');
+select t.eq('clienta no edita guías', t.rows('update public.coach_guides set title = ''hack'''), 0);
+reset role;
+select t.login(:'coach'); set role authenticated;
+select t.fails('no elige destinatarios no vinculados', format('insert into public.coach_guide_recipients values (''30000000-0000-4000-a000-000000000003'', %L)', :'gratis'), '42501');
+insert into public.coach_guide_recipients (guide_id, client_id) values ('30000000-0000-4000-a000-000000000003', :'premium');
+reset role;
+select t.login(:'premium'); set role authenticated;
+select t.eq('ve la guía elegida y su aviso', (select count(*) from public.coach_guides) * 10 + (select count(*) from public.notifications where type = 'new_guide'), 33::bigint);
+reset role;
+select t.login(:'gratis'); set role authenticated;
+select t.eq('sin vínculo no ve guías ni archivos', (select count(*) from public.coach_guides) + (select count(*) from storage.objects where bucket_id = 'coach-guides'), 0::bigint);
+reset role;
+select t.login(:'coach'); set role authenticated;
+update public.coach_guides set archived_at = now() where id = '30000000-0000-4000-a000-000000000003';
+reset role;
+select t.login(:'premium'); set role authenticated;
+select t.eq('guía archivada deja de verse', (select count(*) from public.coach_guides), 2::bigint);
+reset role;
+
 -- ───────── Otra coach: aislamiento total
 select t.login(:'otra'); set role authenticated;
 select t.eq('metadata del registro no otorga admin', (select count(*) from public.user_roles where role = 'admin'), 0::bigint);
 select t.eq('otra coach no ve nada ajeno', (select count(*) from public.profiles) + (select count(*) from public.trainer_clients)
   + (select count(*) from public.appointments) + (select count(*) from public.messages) + (select count(*) from public.subscriptions)
-  + (select count(*) from public.progress_photos) + (select count(*) from public.routines where kind <> 'suggested'), 1::bigint);
+  + (select count(*) from public.progress_photos) + (select count(*) from public.routines where kind <> 'suggested')
+  + (select count(*) from public.coach_guides), 1::bigint);
 reset role;
 
 -- ───────── Suscripción vencida
@@ -184,6 +228,7 @@ update public.subscriptions set current_period_start = now() - interval '2 month
 select t.login(:'premium'); set role authenticated;
 select t.eq('al vencer vuelve a gratuito', public.my_entitlements() ->> 'tier', 'free');
 select t.eq('conserva el historial de chat', (select count(*) from public.messages), 1::bigint);
+select t.eq('pierde guías de pago, conserva las generales', (select string_agg(title, ',') from public.coach_guides), 'Hidratación');
 select t.fails('pero no puede escribir', format('insert into public.messages (conversation_id, sender_id, body) select id, %L, ''hola'' from public.conversations', :'premium'), '42501');
 reset role;
 

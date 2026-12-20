@@ -41,8 +41,9 @@ El manual de la coach se escribe en la Etapa 3, junto con su panel.
 
 **Hecho y probado automáticamente**
 
-- 10 migraciones, RLS en todas las tablas y 81 comprobaciones sobre PostgreSQL 16. `auth` y `storage` de Supabase se emularon.
+- 11 migraciones, RLS en todas las tablas y 96 comprobaciones sobre PostgreSQL 16. `auth` y `storage` de Supabase se emularon.
 - Base aplicada en el proyecto Supabase `renacer` (São Paulo) y comparada con la versión probada.
+- Guías de la coach (por ejemplo, alimentación saludable) para todos sus clientes, solo los de pago o clientes elegidos. Por ahora solo en la base de datos; las pantallas llegan en las etapas 3 y 4.
 - Catálogo inicial: 35 ejercicios con texto y 4 rutinas sugeridas. Sin imágenes ni videos.
 - Registro, inicio de sesión, recuperación y navegación por rol. Probados en navegador con respuestas simuladas de Supabase.
 - Tema claro y oscuro. El código de Android se empaqueta sin errores.

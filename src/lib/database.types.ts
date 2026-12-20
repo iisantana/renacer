@@ -221,6 +221,97 @@ export type Database = {
           },
         ]
       }
+      coach_guide_recipients: {
+        Row: {
+          client_id: string
+          created_at: string
+          guide_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          created_at?: string
+          guide_id: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          guide_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coach_guide_recipients_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coach_guide_recipients_guide_id_fkey"
+            columns: ["guide_id"]
+            isOneToOne: false
+            referencedRelation: "coach_guides"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coach_guides: {
+        Row: {
+          archived_at: string | null
+          attachment_path: string | null
+          audience: Database["public"]["Enums"]["guide_audience"]
+          body: string
+          category: Database["public"]["Enums"]["guide_category"]
+          cover_path: string | null
+          created_at: string
+          id: string
+          published_at: string | null
+          summary: string
+          title: string
+          trainer_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          attachment_path?: string | null
+          audience?: Database["public"]["Enums"]["guide_audience"]
+          body?: string
+          category?: Database["public"]["Enums"]["guide_category"]
+          cover_path?: string | null
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          summary?: string
+          title: string
+          trainer_id: string
+          updated_at?: string
+        }
+        Update: {
+          archived_at?: string | null
+          attachment_path?: string | null
+          audience?: Database["public"]["Enums"]["guide_audience"]
+          body?: string
+          category?: Database["public"]["Enums"]["guide_category"]
+          cover_path?: string | null
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          summary?: string
+          title?: string
+          trainer_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coach_guides_trainer_id_fkey"
+            columns: ["trainer_id"]
+            isOneToOne: false
+            referencedRelation: "trainer_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversations: {
         Row: {
           client_id: string
@@ -1099,6 +1190,7 @@ export type Database = {
           id: string
           includes_chat: boolean
           includes_custom_routine: boolean
+          includes_guides: boolean
           is_active: boolean
           name: string
           period_months: number | null
@@ -1119,6 +1211,7 @@ export type Database = {
           id?: string
           includes_chat?: boolean
           includes_custom_routine?: boolean
+          includes_guides?: boolean
           is_active?: boolean
           name: string
           period_months?: number | null
@@ -1138,6 +1231,7 @@ export type Database = {
           id?: string
           includes_chat?: boolean
           includes_custom_routine?: boolean
+          includes_guides?: boolean
           is_active?: boolean
           name?: string
           period_months?: number | null
@@ -1456,6 +1550,7 @@ export type Database = {
         Row: {
           default_rest_seconds: number
           notify_appointments: boolean
+          notify_guides: boolean
           notify_messages: boolean
           notify_progress: boolean
           notify_routine_changes: boolean
@@ -1469,6 +1564,7 @@ export type Database = {
         Insert: {
           default_rest_seconds?: number
           notify_appointments?: boolean
+          notify_guides?: boolean
           notify_messages?: boolean
           notify_progress?: boolean
           notify_routine_changes?: boolean
@@ -1481,6 +1577,7 @@ export type Database = {
         Update: {
           default_rest_seconds?: number
           notify_appointments?: boolean
+          notify_guides?: boolean
           notify_messages?: boolean
           notify_progress?: boolean
           notify_routine_changes?: boolean
@@ -1899,6 +1996,8 @@ export type Database = {
         | "toning"
         | "maintenance"
         | "general_conditioning"
+      guide_audience: "linked" | "paid" | "selected"
+      guide_category: "nutrition" | "training" | "recovery" | "habits" | "other"
       link_status: "pending" | "active" | "paused" | "ended"
       message_kind: "text" | "observation" | "instruction"
       notification_type:
@@ -1909,6 +2008,7 @@ export type Database = {
         | "new_message"
         | "subscription_expiring"
         | "progress_reminder"
+        | "new_guide"
       payment_provider: "google_play" | "mercado_pago" | "manual"
       payment_status: "pending" | "approved" | "rejected" | "refunded"
       plan_tier: "free" | "premium" | "premium_plus"
@@ -2090,6 +2190,8 @@ export const Constants = {
         "maintenance",
         "general_conditioning",
       ],
+      guide_audience: ["linked", "paid", "selected"],
+      guide_category: ["nutrition", "training", "recovery", "habits", "other"],
       link_status: ["pending", "active", "paused", "ended"],
       message_kind: ["text", "observation", "instruction"],
       notification_type: [
@@ -2100,6 +2202,7 @@ export const Constants = {
         "new_message",
         "subscription_expiring",
         "progress_reminder",
+        "new_guide",
       ],
       payment_provider: ["google_play", "mercado_pago", "manual"],
       payment_status: ["pending", "approved", "rejected", "refunded"],
