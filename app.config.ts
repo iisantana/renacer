@@ -40,7 +40,8 @@ const config: ExpoConfig = {
       { image: './assets/splash-icon.png', imageWidth: 160, backgroundColor: '#0D1220' },
     ],
   ],
-  experiments: { typedRoutes: true },
+  // EXPO_BASE_URL solo se usa para la vista previa web publicada en GitHub Pages.
+  experiments: { typedRoutes: true, baseUrl: process.env.EXPO_BASE_URL || undefined },
   extra: { eas: { projectId: process.env.EAS_PROJECT_ID } },
 };
 

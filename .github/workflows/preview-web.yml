@@ -1,0 +1,28 @@
+name: Vista previa web
+# Publica la versión web en GitHub Pages para revisar el diseño desde cualquier navegador.
+# No reemplaza al APK: notificaciones, almacenamiento seguro y enlaces de correo solo funcionan en Android.
+on:
+  push: { branches: [main] }
+  workflow_dispatch: {}
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
+    env:
+      EXPO_BASE_URL: /renacer
+      # Valores públicos por diseño: la clave publicable va dentro de cualquier app cliente.
+      EXPO_PUBLIC_SUPABASE_URL: https://yawtrntlnbowlokvamjf.supabase.co
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ZAZBAyOYm7bitNd1PE1bHg_yrPkH80u
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx expo export -p web --output-dir dist
+      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: deployment
+        uses: actions/deploy-pages@v4

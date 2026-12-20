@@ -20,6 +20,10 @@ npx expo run:android                # requiere Android Studio; o bien: npx expo 
 
 Primero crea la base de datos: [docs/SUPABASE.md](docs/SUPABASE.md).
 
+## Vista previa web
+
+Cada cambio en `main` se publica en https://iisantana.github.io/renacer/ (requiere activar GitHub Pages con «GitHub Actions» como origen). Sirve para revisar el diseño; las funciones propias de Android se prueban con el APK.
+
 ## Comandos
 
 | Comando             | Qué hace                                               |
