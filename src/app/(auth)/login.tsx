@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
+import { Wordmark } from '@/components/brand/Wordmark';
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
@@ -29,6 +30,7 @@ export default function Login() {
 
   return (
     <Screen>
+      <Wordmark size="small" />
       <Text variant="title">Inicia sesión</Text>
       <TextField
         label="Correo"

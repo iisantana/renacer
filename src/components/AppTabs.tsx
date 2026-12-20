@@ -16,6 +16,7 @@ export function AppTabs({ items }: { items: readonly TabItem[] }) {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.link,
+        sceneStyle: { backgroundColor: colors.background },
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {
           backgroundColor: colors.surface,

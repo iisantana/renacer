@@ -5,6 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/ThemeProvider';
 import { space } from '@/theme/tokens';
 
+import { Backdrop } from './Backdrop';
+
 /** Contenedor estándar: áreas seguras, scroll, teclado y ancho máximo en tablets. */
 export function Screen({ children, inTabs = false }: { children: ReactNode; inTabs?: boolean }) {
   const { colors } = useTheme();
@@ -14,6 +16,7 @@ export function Screen({ children, inTabs = false }: { children: ReactNode; inTa
       behavior="padding"
       style={[styles.fill, { backgroundColor: colors.background }]}
     >
+      <Backdrop />
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[

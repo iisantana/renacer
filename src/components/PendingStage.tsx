@@ -1,8 +1,4 @@
-import { StyleSheet, View } from 'react-native';
-
-import { useTheme } from '@/theme/ThemeProvider';
-import { radius, space } from '@/theme/tokens';
-
+import { Card } from './ui/Card';
 import { Screen } from './ui/Screen';
 import { Text } from './ui/Text';
 
@@ -16,18 +12,22 @@ export function PendingStage({
   stage: number;
   scope: string;
 }) {
-  const { colors } = useTheme();
   return (
     <Screen inTabs>
       <Text variant="title">{title}</Text>
-      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
-        <Text variant="heading">Se construye en la Etapa {stage}</Text>
-        <Text color="textMuted">{scope}</Text>
-      </View>
+      <StageCard stage={stage} scope={scope} />
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderRadius: radius.card, padding: space.lg, gap: space.sm },
-});
+export function StageCard({ stage, scope }: { stage: number; scope: string }) {
+  return (
+    <Card>
+      <Text variant="overline" color="link">
+        PRÓXIMAMENTE
+      </Text>
+      <Text variant="heading">Se construye en la Etapa {stage}</Text>
+      <Text color="textMuted">{scope}</Text>
+    </Card>
+  );
+}

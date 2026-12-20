@@ -1,8 +1,5 @@
 import { Figtree_400Regular, Figtree_600SemiBold } from '@expo-google-fonts/figtree';
-import {
-  SairaCondensed_600SemiBold,
-  SairaCondensed_700Bold,
-} from '@expo-google-fonts/saira-condensed';
+import { Montserrat_600SemiBold, Montserrat_700Bold } from '@expo-google-fonts/montserrat';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -37,8 +34,8 @@ function RootNavigator() {
   const [fontsLoaded, fontsError] = useFonts({
     Figtree_400Regular,
     Figtree_600SemiBold,
-    SairaCondensed_600SemiBold,
-    SairaCondensed_700Bold,
+    Montserrat_600SemiBold,
+    Montserrat_700Bold,
   });
   const ready = (fontsLoaded || !!fontsError) && status !== 'loading';
 

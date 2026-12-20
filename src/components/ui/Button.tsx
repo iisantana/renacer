@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
@@ -25,12 +26,19 @@ export function Button({ label, onPress, variant = 'primary', loading = false }:
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
-        variant === 'primary' && { backgroundColor: colors.accent },
         variant === 'secondary' && { borderWidth: 1.5, borderColor: colors.fieldBorder },
         variant === 'text' && styles.textOnly,
         pressed && styles.pressed,
       ]}
     >
+      {variant === 'primary' && (
+        <LinearGradient
+          colors={[colors.accent, colors.accentEnd]}
+          start={{ x: 0, y: 0.5 }}
+          end={{ x: 1, y: 0.5 }}
+          style={StyleSheet.absoluteFill}
+        />
+      )}
       {loading ? (
         <ActivityIndicator color={colors[foreground]} />
       ) : (
@@ -49,6 +57,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
   },
   textOnly: { minHeight: touch.min, paddingHorizontal: space.sm },
   pressed: { opacity: 0.75 },

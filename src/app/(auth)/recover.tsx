@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { Notice } from '@/components/Notice';
+import { Wordmark } from '@/components/brand/Wordmark';
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
@@ -44,6 +45,7 @@ export default function Recover() {
 
   return (
     <Screen>
+      <Wordmark size="small" />
       <Text variant="title">Recupera tu contraseña</Text>
       <Text color="textMuted">Te enviaremos un enlace para crear una nueva.</Text>
       <TextField

@@ -154,9 +154,11 @@ Total: entre 20 y 29 semanas.
 
 ## 11. Identidad visual
 
-- **Concepto:** un sol que nace sobre una barra cargada: volver a empezar, con trabajo. Cada logro agrega un disco, con los colores de los discos de competencia.
-- **Colores:** petróleo `#0B1C1F` como principal y azufre `#FFC933` como acento. Rojo, azul y verde de discos para datos.
-- **Tipografía:** Saira Condensed en títulos y cifras; Figtree en textos.
+- **Logo:** un sol que nace sobre una mancuerna, en degradado de amarillo a naranja. Está dibujado en vector (`src/components/brand`), así que se ve nítido en el icono, la pantalla de inicio y la app.
+- **Lema:** «Coaching • Entrenamiento • Hábitos» y «Un nuevo comienzo, desde adentro».
+- **Colores:** azul noche `#0D1220` de fondo; naranja `#FF8A3D` y ámbar `#FFB648` en degradado como acento, con un resplandor cálido en los bordes de la pantalla.
+- **Superficies:** tarjetas oscuras translúcidas con bordes finos y esquinas de 20 dp.
+- **Tipografía:** Montserrat en títulos y cifras; Figtree en textos.
 - **Uso con las manos cansadas:** botones principales de 56 dp. Los contrastes de texto cumplen WCAG AA en ambos temas y se prueban automáticamente.
 
 ## 12. Decisiones pendientes

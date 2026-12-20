@@ -11,12 +11,12 @@ const config: ExpoConfig = {
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   icon: './assets/icon.png',
-  backgroundColor: '#0B1C1F',
+  backgroundColor: '#0D1220',
   android: {
     // PROVISIONAL: no se puede cambiar después de publicar en Google Play.
     package: isDev ? 'cl.renacer.app.dev' : 'cl.renacer.app',
     adaptiveIcon: {
-      backgroundColor: '#0B1C1F',
+      backgroundColor: '#0D1220',
       foregroundImage: './assets/android-icon-foreground.png',
       monochromeImage: './assets/android-icon-monochrome.png',
     },
@@ -37,7 +37,7 @@ const config: ExpoConfig = {
     'expo-sqlite',
     [
       'expo-splash-screen',
-      { image: './assets/splash-icon.png', imageWidth: 160, backgroundColor: '#0B1C1F' },
+      { image: './assets/splash-icon.png', imageWidth: 160, backgroundColor: '#0D1220' },
     ],
   ],
   experiments: { typedRoutes: true },

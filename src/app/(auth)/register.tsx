@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { Notice } from '@/components/Notice';
+import { Wordmark } from '@/components/brand/Wordmark';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Screen } from '@/components/ui/Screen';
@@ -53,6 +54,7 @@ export default function Register() {
 
   return (
     <Screen>
+      <Wordmark size="small" />
       <Text variant="title">Crea tu cuenta</Text>
       <TextField
         label="Nombre"
