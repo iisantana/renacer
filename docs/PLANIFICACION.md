@@ -35,7 +35,7 @@ Hay 40 tablas en ocho grupos. Incluye las 27 entidades pedidas.
 | Grupo         | Tablas                                                                                                            |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Identidad     | profiles, roles, user_roles, user_preferences, user_consents, user_equipment                                      |
-| Coach         | trainer_profiles, trainer_clients, client_evaluations                                                             |
+| Coach         | trainer_profiles, trainer_clients, client_evaluations, coach_guides, coach_guide_recipients                       |
 | Ejercicios    | exercises, muscle_groups, equipment, exercise_secondary_muscles, exercise_equipment, exercise_favorites           |
 | Rutinas       | routines, routine_versions, routine_days, routine_exercises                                                       |
 | Entrenamiento | workouts, workout_exercises, workout_sets, personal_records, workout_feedback, body_measurements, progress_photos |
@@ -71,18 +71,19 @@ Garantías que da la propia base de datos:
 
 ## 5. Módulos
 
-| Módulo               | Responsabilidad                                 | Etapa |
-| -------------------- | ----------------------------------------------- | ----- |
-| auth                 | Registro, sesión, recuperación, consentimientos | 1 y 2 |
-| profile              | Perfil, preferencias, eliminación de cuenta     | 2     |
-| exercises            | Biblioteca, filtros, favoritos, administración  | 2     |
-| routines             | Editor, versiones, sugeridas                    | 2     |
-| workout              | Sesión activa, temporizador, sincronización     | 2     |
-| progress             | Historial, récords, medidas, gráficos           | 2     |
-| coach                | Clientes, asignación, seguimiento, evaluaciones | 3     |
-| calendar             | Disponibilidad y reservas                       | 3 y 4 |
-| billing              | Planes, compras, validación en servidor         | 4     |
-| chat y notifications | Mensajes y avisos push                          | 4     |
+| Módulo               | Responsabilidad                                                                     | Etapa |
+| -------------------- | ----------------------------------------------------------------------------------- | ----- |
+| auth                 | Registro, sesión, recuperación, consentimientos                                     | 1 y 2 |
+| profile              | Perfil, preferencias, eliminación de cuenta                                         | 2     |
+| exercises            | Biblioteca, filtros, favoritos, administración                                      | 2     |
+| routines             | Editor, versiones, sugeridas                                                        | 2     |
+| workout              | Sesión activa, temporizador, sincronización                                         | 2     |
+| progress             | Historial, récords, medidas, gráficos                                               | 2     |
+| coach                | Clientes, asignación, seguimiento, evaluaciones                                     | 3     |
+| guides               | Guías de la coach (alimentación saludable, hábitos, recuperación) con portada y PDF | 3 y 4 |
+| calendar             | Disponibilidad y reservas                                                           | 3 y 4 |
+| billing              | Planes, compras, validación en servidor                                             | 4     |
+| chat y notifications | Mensajes y avisos push                                                              | 4     |
 
 ## 6. Estructura de carpetas
 
@@ -114,15 +115,16 @@ Fuente: [Política de pagos de Google Play](https://support.google.com/googlepla
 
 ## 8. Riesgos
 
-| Riesgo                         | Efecto                              | Medida                                                                 |
-| ------------------------------ | ----------------------------------- | ---------------------------------------------------------------------- |
-| Cobro mal clasificado          | Rechazo o suspensión en Google Play | Definir el medio por plan y consultar a Google                         |
-| Sin señal en el gimnasio       | Series perdidas                     | Guardar primero en el teléfono y sincronizar después                   |
-| Ley 21.719 de datos personales | Multas; salud es dato sensible      | Consentimiento separado y revocable, borrado de cuenta, revisión legal |
-| Videos sin licencia            | Reclamos y retiro                   | Grabar con la coach; licencia obligatoria en la base                   |
-| Prueba cerrada de Google       | 14 días extra como mínimo           | Reclutar 12 personas desde la Etapa 4                                  |
-| Costo de video en Supabase     | Gasto que crece con el uso          | Videos cortos comprimidos; medir antes de escalar                      |
-| Alcance muy grande             | Proyecto sin terminar               | Publicar primero el núcleo gratuito                                    |
+| Riesgo                         | Efecto                                                                | Medida                                                                 |
+| ------------------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Cobro mal clasificado          | Rechazo o suspensión en Google Play                                   | Definir el medio por plan y consultar a Google                         |
+| Sin señal en el gimnasio       | Series perdidas                                                       | Guardar primero en el teléfono y sincronizar después                   |
+| Ley 21.719 de datos personales | Multas; salud es dato sensible                                        | Consentimiento separado y revocable, borrado de cuenta, revisión legal |
+| Guías de alimentación          | Un plan de dieta individual corresponde a un profesional de nutrición | Presentarlas como orientación general, con aviso visible               |
+| Videos sin licencia            | Reclamos y retiro                                                     | Grabar con la coach; licencia obligatoria en la base                   |
+| Prueba cerrada de Google       | 14 días extra como mínimo                                             | Reclutar 12 personas desde la Etapa 4                                  |
+| Costo de video en Supabase     | Gasto que crece con el uso                                            | Videos cortos comprimidos; medir antes de escalar                      |
+| Alcance muy grande             | Proyecto sin terminar                                                 | Publicar primero el núcleo gratuito                                    |
 
 La Ley 21.719 fija su vigencia en el 1 de diciembre de 2026. Había un proyecto para postergarla a 2027 y no encontramos confirmación de que se haya publicado. Conviene tratarla como vigente y verificarlo con un abogado.
 
